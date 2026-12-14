@@ -146,6 +146,7 @@ def build_tools() -> List[Dict[str, Any]]:                 # ✏️ Build 1, ste
         {
             "name": "check_policy",
             "description": (
+                "Call this immediately after get_flight_status confirms a disruption, before saying anything to the customer about their options."
                 "Resolve what Larkspur owes this customer for the disruption: rebooking "
                 "waiver, refund path, meal/hotel/ground care, goodwill eligibility and cap, "
                 "and any escalation triggers. cause_code, delay_minutes and status describe "
