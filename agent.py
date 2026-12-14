@@ -28,76 +28,76 @@ def fare_rules(question: str, fare_family: str = "", loyalty_tier: str = "") -> 
 
 TONE_ADDENDUM = ""                       # ✏️ Build 4, step 4.1, intelligence goal
 EXTRA_TOOLS: List[Dict[str, Any]] = [
-    {
-        "name": "next_available_day",
-        "description": (
-            "Find the earliest available flight date based on free seat "
-            "availability in flight.csv. Searches flights for the specified "
-            "origin and destination on or after the requested departure date. "
-            "Only considers flights with sufficient free seats for the "
-            "requested number of passengers. Returns the earliest available "
-            "flight date, flight number, and available seat count. "
-            "Use this tool when a passenger asks questions such as "
-            "'When is the first day I can fly?' or "
-            "'What is the next available flight?'"
-        ),
-        "input_schema": {
-            "type": "object",
-            "properties": {
-                "origin": {"type": "string", "description": "Departure airport code."},
-                "dest": {"type": "string", "description": "Arrival airport code."},
-                "date": {"type": "string", "description": "Earliest acceptable departure date in YYYY-MM-DD format."},
+#     {
+#         "name": "next_available_day",
+#         "description": (
+#             "Find the earliest available flight date based on free seat "
+#             "availability in flight.csv. Searches flights for the specified "
+#             "origin and destination on or after the requested departure date. "
+#             "Only considers flights with sufficient free seats for the "
+#             "requested number of passengers. Returns the earliest available "
+#             "flight date, flight number, and available seat count. "
+#             "Use this tool when a passenger asks questions such as "
+#             "'When is the first day I can fly?' or "
+#             "'What is the next available flight?'"
+#         ),
+#         "input_schema": {
+#             "type": "object",
+#             "properties": {
+#                 "origin": {"type": "string", "description": "Departure airport code."},
+#                 "dest": {"type": "string", "description": "Arrival airport code."},
+#                 "date": {"type": "string", "description": "Earliest acceptable departure date in YYYY-MM-DD format."},
             
-            },
-            "required": ["origin", "destination", "departure_date"],
-        },
-    },
-    {
-    "name": "fare_rules",
-    "description": (
-        "Retrieve relevant fare rules and passenger entitlement policies "
-        "from Larkspur's Handbook in fare_rules_excerpt.md. "
-        "Explains the rules behind passenger eligibility for services "
-        "such as hotel accommodation, meals, refunds, rebooking, "
-        "and other travel assistance, where covered by the handbook. "
-        "Returns the relevant policy text, applicable conditions, "
-        "and exceptions documented in the handbook. "
-        "Use this tool when a customer asks questions such as "
-        "'Why do I not get a hotel?' or "
-        "'What are the rules for my fare?' "
-        "Do not invent policies or entitlements that are not "
-        "documented in the handbook."
-    ),
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "question": {
-                "type": "string",
-                "description": (
-                    "The customer's question regarding fare rules "
-                    "or passenger entitlements."
-                )
-            },
-            "fare_family": {
-                "type": "string",
-                "description": (
-                    "The passenger's fare family, if known."
-                )
-            },
-            "loyalty_tier": {
-                "type": "string",
-                "description": (
-                    "The passenger's loyalty tier, if known."
-                )
-            }
-        },
-        "required": ["question"]
-    },
-},
+#             },
+#             "required": ["origin", "destination", "departure_date"],
+#         },
+#     },
+#     {
+#     "name": "fare_rules",
+#     "description": (
+#         "Retrieve relevant fare rules and passenger entitlement policies "
+#         "from Larkspur's Handbook in fare_rules_excerpt.md. "
+#         "Explains the rules behind passenger eligibility for services "
+#         "such as hotel accommodation, meals, refunds, rebooking, "
+#         "and other travel assistance, where covered by the handbook. "
+#         "Returns the relevant policy text, applicable conditions, "
+#         "and exceptions documented in the handbook. "
+#         "Use this tool when a customer asks questions such as "
+#         "'Why do I not get a hotel?' or "
+#         "'What are the rules for my fare?' "
+#         "Do not invent policies or entitlements that are not "
+#         "documented in the handbook."
+#     ),
+#     "input_schema": {
+#         "type": "object",
+#         "properties": {
+#             "question": {
+#                 "type": "string",
+#                 "description": (
+#                     "The customer's question regarding fare rules "
+#                     "or passenger entitlements."
+#                 )
+#             },
+#             "fare_family": {
+#                 "type": "string",
+#                 "description": (
+#                     "The passenger's fare family, if known."
+#                 )
+#             },
+#             "loyalty_tier": {
+#                 "type": "string",
+#                 "description": (
+#                     "The passenger's loyalty tier, if known."
+#                 )
+#             }
+#         },
+#         "required": ["question"]
+#     },
+# },
 ] # ✏️ Build 2, step 2.1: schemas for the tools you add
 LOCAL_TOOLS: Dict[str, Any] = {
-    "next_available_day": next_available_day,
-    "fare_rules": fare_rules
+    # "next_available_day": next_available_day,
+    # "fare_rules": fare_rules
 }         # ✏️ Build 2, step 2.1: the functions behind them
 
 
@@ -163,7 +163,7 @@ def run_agent(pnr: str, last_name: str, message: str) -> str:            # ✏�
 def tool_list() -> List[Dict[str, Any]]:                   # ✏️ Build 2, step 2.2
     """Given. Exactly what Claude is offered on every turn; run.py --show-tools
     prints this list."""
-    return build_tools() + EXTRA_TOOLS
+    return build_tools() + mcp_client.tools()
 
 
 # ──────────────────────────────────────────────────────────────────────────────
