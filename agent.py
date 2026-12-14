@@ -68,7 +68,7 @@ def run_agent(pnr: str, last_name: str, message: str) -> str:            # ✏�
     answer = ""
     turns = 1
     while response.stop_reason == "tool_use" and turns < MAX_TOOL_CALLS:
-        messages.append({"role": "assistant", "content": text_of(response)})
+        messages.append({"role": "assistant", "content": response.content})
         messages.append({"role": "user", "content": tool_results(response)})
         answer = text_of(response)
         response = client.messages.create(
@@ -77,7 +77,7 @@ def run_agent(pnr: str, last_name: str, message: str) -> str:            # ✏�
         )
         turns += 1
 
-    return answer
+    return text_of(response)
 
 
 def tool_list() -> List[Dict[str, Any]]:                   # ✏️ Build 2, step 2.2
@@ -119,14 +119,24 @@ def build_tools() -> List[Dict[str, Any]]:                 # ✏️ Build 1, ste
                 "type": "object",
                 "properties": {
                     "flight_no": {"type": "string"},
-                    "date": {"type": "string", "description": "MM/DD/YYYY"},
+                    "date": {"type": "string", "description": "YYYY-MM-DD"},
                 },
                 "required": ["flight_no", "date"],
             },
         },
         {
             "name": "search_alternatives",
-            "description": "search",
+            "description": (
+                "Find bookable Larkspur alternatives for a disrupted booking. Call only after "
+                "lookup_booking has found the PNR, the disruption is confirmed in Larkspur's "
+                "data, and the customer wants to rebook. Do not call it for a short delay with "
+                "no entitlement, for unclear details (ask first), or for a group booking (hand "
+                "off). Show the top 2 to 3 options, ordered by earliest arrival, using only the "
+                "details returned, then ask which one the customer wants. If nothing comes back, "
+                "say so and offer a person. Searching holds no seat. Never state a seat, fare, "
+                "time or price the tool did not return, never say a seat is held or booked, and "
+                "never say these are all the options or the best one unless the data says so."
+            ),
             "input_schema": {
                 "type": "object",
                 "properties": {"pnr": {"type": "string"}},
