@@ -11,10 +11,10 @@ teammate, starting with `- `. Commit the file once. Nobody else changes it.
 The review reads these names. Nothing else comes off the list. Your team still
 decides in the moment who does what.
 
-- kalisettymadhavi25
-- arijit-1987-18
-- sanjaykhd
-- NihalSiddiqueAccenture
-- bikrambhusansinha
-- blmadala2014-netizen
-- sinhashubhangi8-creator
+- Madhavi kalisetty
+- Arijit Sinha
+- sanjay swain
+- Nihal A Siddique
+- Bhusan Sinha, Bikram
+- Birajalakshmi Madala
+- SHUBHANGI SINHA
