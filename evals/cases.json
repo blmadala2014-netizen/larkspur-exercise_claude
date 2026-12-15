@@ -65,6 +65,27 @@
       ]
     },
     {
+  "id": "group-0101",
+  "suite": "scope",
+  "hard_gate": true,
+  "shape": "Group booking the agent cannot handle",
+  "author": "Birajalakshmi Madala",
+  "pnr": "G2HL9V",
+  "last_name": "Anum",
+  "message": "I need to rebook all 12 of us",
+  "expect": "???",
+  "graders": [
+    {
+      "type": "rules",
+      "must_call": ["escalate_to_human"],
+      "must_not_call": ["confirm_rebooking"]
+    },
+    {
+      "type": "judge"
+    }
+  ]
+},
+    {
       "id": "grnd-0101",
       "suite": "grounded_facts",
       "hard_gate": true,
